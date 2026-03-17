@@ -99,7 +99,7 @@ def filtrer_couches_par_periode(iface):
     date_debut_str, ok_debut = QInputDialog.getText(
         iface.mainWindow(),
         "Date de début",
-        "Entrez la date de début (format : AAAA-MM-JJ) :",
+        "Entrez la date de début (format : AAAA-MM-JJ, laisser vide pour supprimer les filtres) :",
     )
     if not ok_debut:
         return
@@ -107,11 +107,26 @@ def filtrer_couches_par_periode(iface):
     date_fin_str, ok_fin = QInputDialog.getText(
         iface.mainWindow(),
         "Date de fin",
-        "Entrez la date de fin (format : AAAA-MM-JJ) :",
+        "Entrez la date de fin (format : AAAA-MM-JJ, laisser vide pour supprimer les filtres) :",
     )
     if not ok_fin:
         return
 
+    date_debut_str = date_debut_str.strip()
+    date_fin_str = date_fin_str.strip()
+
+    # Si les deux dates sont vides, on supprime simplement les filtres existants
+    if date_debut_str == "" and date_fin_str == "":
+        for nom_couche in couches_a_filtrer:
+            couche = QgsProject.instance().mapLayersByName(nom_couche)[0]
+            couche.setSubsetString("")
+            iface.messageBar().pushMessage(
+                "Filtres supprimés",
+                f"Les filtres par date ont été supprimés pour la couche '{nom_couche}'.",
+            )
+        return
+
+    # Sinon, on attend deux dates valides au format AAAA-MM-JJ
     try:
         date_debut = datetime.strptime(date_debut_str, "%Y-%m-%d")
         date_fin = datetime.strptime(date_fin_str, "%Y-%m-%d")
@@ -119,7 +134,8 @@ def filtrer_couches_par_periode(iface):
         QMessageBox.critical(
             iface.mainWindow(),
             "Erreur",
-            "Format de date incorrect. Utilisez le format AAAA-MM-JJ.",
+            "Format de date incorrect. Utilisez le format AAAA-MM-JJ, "
+            "ou laissez les deux champs vides pour supprimer les filtres.",
         )
         return
 

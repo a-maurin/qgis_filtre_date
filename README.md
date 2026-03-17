@@ -25,13 +25,6 @@ Il détecte automatiquement certains formats de dates dans les champs (dont `AAA
 - Saisir la **date de début** et la **date de fin** au format `AAAA-MM-JJ`.
 - Le plugin applique automatiquement un filtre sur la première colonne de type date (ou chaîne de caractères contenant des dates valides) trouvée pour chaque couche sélectionnée.
 
-### Captures d’écran
-
-Ajoutez ici vos captures d’écran une fois le plugin installé, par exemple :
-
-- `images/filtredate_menu.png` : entrée de menu dans QGIS.
-- `images/filtredate_dialog.png` : boîte de dialogue de sélection des couches et des dates.
-
 ### Licence
 
 Ce plugin est distribué sous licence **Apache License 2.0**.  
