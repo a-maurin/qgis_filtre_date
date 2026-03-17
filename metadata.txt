@@ -1,0 +1,24 @@
+[general]
+name=FiltreDate
+qgisMinimumVersion=3.10
+description=Filtrer plusieurs couches vectorielles selon une période de dates.
+version=1.0.0
+author=Aguirre MAURIN
+email=aguirre.maurin@ofb.gouv.fr
+about=Plugin QGIS permettant de sélectionner plusieurs couches vectorielles et de leur appliquer un filtre sur un champ de date, en prenant en charge plusieurs formats de dates courants.
+category=Vector
+icon=calendar.svg
+experimental=False
+deprecated=False
+tags=filtre,date,temps,temporal,ofb
+homepage=
+tracker=
+repository=
+
+[documentation]
+homepage=
+
+[properties]
+hasProcessingProvider=no
+legacy=False
+

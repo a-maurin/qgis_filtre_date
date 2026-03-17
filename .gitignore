@@ -1,0 +1,19 @@
+__pycache__/
+*.pyc
+*.pyo
+
+# Environnements virtuels
+.env/
+venv/
+.venv/
+
+# Logs et fichiers temporaires
+*.log
+*.tmp
+*.bak
+
+# Fichiers/paramètres éditeurs
+.vscode/
+.cursor/
+.idea/
+
